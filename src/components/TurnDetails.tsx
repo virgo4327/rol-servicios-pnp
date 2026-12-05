@@ -12,7 +12,7 @@ export default function TurnDetails({ turno, onClose }: TurnDetailsProps) {
   if (!turno) return null;
   
   return (
-    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
       <div 
         className="bg-pnp-medium p-8 rounded-2xl border-4 border-accent shadow-2xl max-w-md w-full animate-scale-in"
         onClick={(e) => e.stopPropagation()}
@@ -21,7 +21,7 @@ export default function TurnDetails({ turno, onClose }: TurnDetailsProps) {
           <h3 className="text-3xl font-bold text-accent">?? Detalles del Turno</h3>
           <button
             onClick={onClose}
-            className="text-ink/70 hover:text-ink transition-colors p-2 hover:bg-pnp-light rounded-lg"
+            className="text-ink/70 hover:text-ink transition-ui p-2 hover:bg-pnp-light rounded-lg active:scale-[0.94]"
           >
             <X size={28} />
           </button>
@@ -59,7 +59,7 @@ export default function TurnDetails({ turno, onClose }: TurnDetailsProps) {
         
         <button
           onClick={onClose}
-          className="w-full mt-6 bg-accent hover:bg-accent/90 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl"
+          className="w-full mt-6 bg-accent hover:bg-accent/90 text-white font-bold py-3 px-4 rounded-lg transition-ui active:scale-[0.98] shadow-lg hover:shadow-xl"
         >
           Cerrar
         </button>

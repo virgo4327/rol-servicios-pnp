@@ -20,7 +20,7 @@ export default function PersonCard({
 
   return (
     <div 
-      className={`relative p-3 sm:p-4 rounded-xl border shadow-sm transition-all duration-300 ${
+      className={`relative p-3 sm:p-4 rounded-xl border shadow-sm transition-ui ${
         esSiguiente 
           ? 'bg-white border-accent ring-2 ring-accent/50 shadow-md scale-[1.02]' 
           : esVacaciones
@@ -29,11 +29,11 @@ export default function PersonCard({
               ? 'bg-ausente/10 border-ausente/50'
               : tuvoCaso
                 ? 'bg-pnp-dark/30 border-pnp-border/40 hover:bg-pnp-dark/50'
-                : 'bg-white border-pnp-border/40 hover:-translate-y-0.5 hover:shadow-md'
+                : 'bg-white border-pnp-border/40 hover-lift'
       }`}
     >
       {esSiguiente && (
-        <div className="absolute -top-2.5 -right-1 bg-accent text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md animate-bounce flex items-center gap-1 z-10">
+        <div className="absolute -top-2.5 -right-1 bg-accent text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md flex items-center gap-1 z-10">
           <span>🎯</span> SIGUIENTE
         </div>
       )}
@@ -67,7 +67,7 @@ export default function PersonCard({
                   🔘 Tuvo Caso
                 </span>
               ) : (
-                <span className="bg-pendiente/20 text-pendiente border border-pendiente/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded animate-pulse">
+                <span className="bg-pendiente/20 text-pendiente border border-pendiente/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded">
                   🔵 Pendiente
                 </span>
               )}

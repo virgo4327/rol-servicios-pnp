@@ -37,7 +37,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
     const isCurrentDay = isToday(currentDate);
     const isWeekend = currentDate.getDay() === 0 || currentDate.getDay() === 6;
     
-    let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border shadow-sm transition-all hover:shadow-md ';
+    let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border shadow-sm transition-ui hover:shadow-md ';
     
     if (isCurrentDay) {
       dayClasses += 'bg-pnp-light border-accent ring-2 ring-accent shadow-md ';

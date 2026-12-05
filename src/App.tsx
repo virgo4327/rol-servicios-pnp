@@ -203,7 +203,7 @@ function App() {
   const proximoPolicia = personalData.find(p => p.esSiguiente);
 
   return (
-    <div className="min-h-screen bg-pnp-dark p-2 sm:p-4 md:p-8">
+    <div className="min-h-[100dvh] bg-pnp-dark p-2 sm:p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6 md:mb-8">
           <h1 className="text-xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-ink mb-2 flex items-center justify-center gap-2 md:gap-3">
@@ -213,7 +213,7 @@ function App() {
             <button 
               onClick={handlePrevMonth}
               disabled={currentYear === 2026 && currentMonth === 0}
-              className="bg-pnp-light hover:bg-white disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border/50 shadow-sm"
+              className="bg-pnp-light hover:bg-white disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-ui active:scale-[0.97] cursor-pointer font-semibold border border-pnp-border/50 shadow-sm"
             >
               ← Ant.
             </button>
@@ -223,7 +223,7 @@ function App() {
             <button 
               onClick={handleNextMonth}
               disabled={currentYear === 2026 && currentMonth === 11}
-              className="bg-pnp-light hover:bg-white disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border/50 shadow-sm"
+              className="bg-pnp-light hover:bg-white disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-ui active:scale-[0.97] cursor-pointer font-semibold border border-pnp-border/50 shadow-sm"
             >
               Sig. →
             </button>
@@ -242,7 +242,7 @@ function App() {
                   onClick={cargarDatosGoogleSheets}
                   disabled={loading}
                   title="Actualizar datos desde Google Sheets"
-                  className="bg-white hover:bg-pnp-dark text-ink p-2 rounded-lg transition-colors border border-pnp-border/50 shadow-sm flex items-center justify-center disabled:opacity-50 cursor-pointer"
+                  className="bg-white hover:bg-pnp-dark text-ink p-2 rounded-lg transition-ui active:scale-[0.94] border border-pnp-border/50 shadow-sm flex items-center justify-center disabled:opacity-50 cursor-pointer"
                 >
                   🔄
                 </button>
@@ -250,12 +250,12 @@ function App() {
 
               {/* Banner Destacado del Siguiente Caso */}
               {proximoPolicia && (
-                <div className="bg-white border-2 border-accent/60 border-l-4 border-l-accent p-4 rounded-xl shadow-md ring-1 ring-accent/10 relative overflow-hidden">
+                <div className="bg-white border-2 border-accent/60 border-l-4 border-l-accent p-4 rounded-xl shadow-md ring-1 ring-accent/10 relative overflow-hidden min-h-[96px]">
                   <div className="absolute top-0 right-0 translate-x-2 -translate-y-2 opacity-10 text-6xl">🎯</div>
                   <p className="text-[11px] sm:text-xs text-accent font-extrabold uppercase tracking-wider flex items-center gap-1">
                     🎯 PRÓXIMO CASO A ATENDER
                   </p>
-                  <p className="text-base sm:text-lg font-bold text-ink mt-1">
+                  <p className="text-base sm:text-lg font-bold text-ink mt-1 truncate">
                     {proximoPolicia.grado} {proximoPolicia.apellidoCompleto}
                   </p>
                 </div>
@@ -292,7 +292,7 @@ function App() {
                       href={GOOGLE_SHEETS_EDIT_URL}
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full bg-accent hover:bg-accent/90 text-white font-bold py-2.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer border border-accent text-sm"
+                      className="w-full bg-accent hover:bg-accent/90 text-white font-bold py-2.5 px-4 rounded-lg transition-ui active:scale-[0.98] shadow-md flex items-center justify-center gap-2 cursor-pointer border border-accent text-sm"
                     >
                       📊 Editar en Google Sheets
                     </a>
