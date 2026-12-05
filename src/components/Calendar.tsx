@@ -37,14 +37,14 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
     const isCurrentDay = isToday(currentDate);
     const isWeekend = currentDate.getDay() === 0 || currentDate.getDay() === 6;
     
-    let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border shadow-sm transition-ui hover:shadow-md ';
+    let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border shadow-sm transition-ui hover-shadow ';
     
     if (isCurrentDay) {
       dayClasses += 'bg-calendario border-calendario text-pnp-dark shadow-md ';
     } else if (hasTurno) {
       dayClasses += 'bg-white/10 border-white/10 text-pnp-dark ';
     } else {
-      dayClasses += (isWeekend ? 'bg-white/5 ' : '') + 'border-white/10 text-pnp-dark/60 ';
+      dayClasses += (isWeekend ? 'bg-white/5 ' : '') + 'border-white/10 text-pnp-dark/75 ';
     }
     
     days.push(
@@ -68,7 +68,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
       
       <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-2">
         {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((day, i) => (
-          <div key={i} className="text-center text-xs sm:text-sm font-semibold text-pnp-dark/70">
+          <div key={i} className="text-center text-xs sm:text-sm font-semibold text-pnp-dark/80">
             {day}
           </div>
         ))}
@@ -78,7 +78,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
         {days}
       </div>
 
-      <div className="flex items-center justify-center gap-4 mt-4 text-[10px] sm:text-[11px] text-pnp-dark/70">
+      <div className="flex items-center justify-center gap-4 mt-4 text-[10px] sm:text-[11px] text-pnp-dark/80">
         <span className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-calendario"></span> Turno
         </span>

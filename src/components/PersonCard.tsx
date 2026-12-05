@@ -28,13 +28,13 @@ export default function PersonCard({
             : esAusente
               ? 'bg-ausente/10 border-ausente/50'
               : tuvoCaso
-                ? 'bg-pnp-dark/30 border-pnp-border/40 hover:bg-pnp-dark/50'
+                ? 'bg-pnp-dark/30 border-pnp-border/40 hover-soft'
                 : 'bg-white border-pnp-border/40 hover-lift'
       }`}
     >
       {esSiguiente && (
         <div className="absolute -top-2.5 -right-1 bg-accent text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md flex items-center gap-1 z-10">
-          <span>🎯</span> SIGUIENTE
+          SIGUIENTE
         </div>
       )}
       
@@ -44,7 +44,7 @@ export default function PersonCard({
             <h3 className="font-bold text-sm sm:text-base text-ink truncate">
               {persona.apellido}
             </h3>
-            <p className="text-[10px] sm:text-xs text-ink/70 font-medium">
+            <p className="text-[10px] sm:text-xs text-ink/70 font-medium truncate">
               {persona.grado}
             </p>
           </div>
@@ -53,22 +53,22 @@ export default function PersonCard({
         {/* Badges / Estados */}
         <div className="flex flex-wrap items-center gap-1 sm:self-center">
           {esVacaciones ? (
-            <span className="bg-vacaciones/20 text-vacaciones border border-vacaciones/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded">
-              🌴 Vacaciones
+            <span className="bg-vacaciones/20 text-vacaciones border border-vacaciones/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-vacaciones"></span> Vacaciones
             </span>
           ) : esAusente ? (
-            <span className="bg-ausente/20 text-ausente border border-ausente/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded">
-              🤒 Ausente
+            <span className="bg-ausente/20 text-ausente border border-ausente/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-ausente"></span> Ausente
             </span>
           ) : (
             <>
               {tuvoCaso ? (
-                <span className="bg-pnp-light text-ink/70 border border-pnp-border text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded">
-                  🔘 Tuvo Caso
+                <span className="bg-pnp-light text-ink/70 border border-pnp-border text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-tuvo-caso"></span> Tuvo Caso
                 </span>
               ) : (
-                <span className="bg-pendiente/20 text-pendiente border border-pendiente/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded">
-                  🔵 Pendiente
+                <span className="bg-pendiente/20 text-pendiente border border-pendiente/40 text-[9px] sm:text-[10px] font-semibold px-1.5 py-0.5 rounded flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-pendiente"></span> Pendiente
                 </span>
               )}
             </>
@@ -77,7 +77,7 @@ export default function PersonCard({
       </div>
       
       {fechaUltimoCaso && (
-        <div className="mt-2 pt-1.5 border-t border-pnp-border/40 text-[9px] sm:text-[10px] text-ink/70">
+        <div className="mt-2 pt-1.5 border-t border-pnp-border/40 text-[9px] sm:text-[10px] text-ink/70 truncate">
           Último caso: <span className="text-ink font-semibold">{fechaUltimoCaso}</span>
         </div>
       )}

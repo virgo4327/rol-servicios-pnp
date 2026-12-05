@@ -39,6 +39,18 @@ a {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(139, 126, 113, 0.18);
   }
+
+  .hover-shadow:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .hover-soft:hover {
+    background-color: rgba(228, 227, 222, 0.55);
+  }
+
+  .hover-bg-white:hover {
+    background-color: #ffffff;
+  }
 }
 
 @keyframes scale-in {
