@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Papa from 'papaparse';
 import { personal, generarTurnos } from './data/turnos';
 import type { Persona } from './data/turnos';
 import { format } from 'date-fns';
@@ -48,12 +49,13 @@ function App() {
       if (!respuesta.ok) throw new Error("No se pudo obtener la información de Google Sheets");
       
       const texto = await respuesta.text();
-      const lineas = texto.split(/\r?\n/);
+      const resultado = Papa.parse<string[]>(texto, { skipEmptyLines: true });
+      const filas = resultado.data;
       
       // Encontrar la cabecera
       let indexCabecera = -1;
-      for (let i = 0; i < lineas.length; i++) {
-        if (lineas[i].toLowerCase().includes("orden,grado,personal")) {
+      for (let i = 0; i < filas.length; i++) {
+        if (filas[i].map(c => String(c).toLowerCase()).join(',').includes("orden,grado,personal")) {
           indexCabecera = i;
           break;
         }
@@ -62,12 +64,8 @@ function App() {
       const startIndex = indexCabecera !== -1 ? indexCabecera + 1 : 3;
       const filasParseadas: FilaSheet[] = [];
       
-      for (let i = startIndex; i < lineas.length; i++) {
-        const linea = lineas[i].trim();
-        if (!linea) continue;
-        
-        // Regex para separar comas respetando comillas
-        const columnas = linea.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(col => col.replace(/^"|"$/g, '').trim());
+      for (let i = startIndex; i < filas.length; i++) {
+        const columnas = filas[i].map(c => String(c).trim());
         if (columnas.length < 5) continue;
         
         const orden = parseInt(columnas[0], 10);
