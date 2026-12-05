@@ -40,11 +40,11 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
     let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border shadow-sm transition-ui hover:shadow-md ';
     
     if (isCurrentDay) {
-      dayClasses += 'bg-calendario border-calendario text-white shadow-md ';
+      dayClasses += 'bg-calendario border-calendario text-pnp-dark shadow-md ';
     } else if (hasTurno) {
-      dayClasses += 'bg-white border-pnp-border/30 ';
+      dayClasses += 'bg-white/10 border-white/10 text-pnp-dark ';
     } else {
-      dayClasses += (isWeekend ? 'bg-pnp-border/10 ' : 'bg-pnp-dark ') + 'border-pnp-border/30 text-pnp-border ';
+      dayClasses += (isWeekend ? 'bg-white/5 ' : '') + 'border-white/10 text-pnp-dark/60 ';
     }
     
     days.push(
@@ -52,7 +52,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
         key={day}
         className={dayClasses}
       >
-        <span className={'text-sm sm:text-base md:text-lg ' + (isCurrentDay ? 'font-bold text-white' : '')}>{day}</span>
+        <span className={'text-sm sm:text-base md:text-lg ' + (isCurrentDay ? 'font-bold text-pnp-dark' : '')}>{day}</span>
         {hasTurno && !isCurrentDay && (
           <div
             className="w-1.5 h-1.5 sm:w-2 sm:h-2 md:w-3 md:h-3 rounded-full mt-0.5 sm:mt-1 shadow-md bg-calendario"
@@ -63,12 +63,12 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
   }
   
   return (
-    <div className="bg-pnp-light p-3 sm:p-6 rounded-xl border border-pnp-border/30 ring-1 ring-black/5 shadow-md">
-      <h3 className="text-lg sm:text-xl font-bold text-ink mb-4 text-center">{monthName}</h3>
+    <div className="bg-noche p-3 sm:p-6 rounded-xl border border-white/10 ring-1 ring-white/5 shadow-lg">
+      <h3 className="text-lg sm:text-xl font-bold text-pnp-dark mb-4 text-center">{monthName}</h3>
       
       <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-2">
         {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((day, i) => (
-          <div key={i} className="text-center text-xs sm:text-sm font-semibold text-pnp-border">
+          <div key={i} className="text-center text-xs sm:text-sm font-semibold text-pnp-dark/70">
             {day}
           </div>
         ))}
@@ -78,7 +78,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
         {days}
       </div>
 
-      <div className="flex items-center justify-center gap-4 mt-4 text-[10px] sm:text-[11px] text-pnp-border">
+      <div className="flex items-center justify-center gap-4 mt-4 text-[10px] sm:text-[11px] text-pnp-dark/70">
         <span className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-calendario"></span> Turno
         </span>
