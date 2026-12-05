@@ -12,7 +12,7 @@ const GOOGLE_SHEETS_EDIT_URL = "https://docs.google.com/spreadsheets/d/13vE-Q3vF
 
 interface PersonalStatus extends Persona {
   tuvoCaso: boolean;
-  estado: 'Activo' | 'Vacaciones';
+  estado: 'Activo' | 'Vacaciones' | 'Ausente';
   fechaUltimoCaso: string;
   esSiguiente: boolean;
 }
@@ -67,7 +67,12 @@ function App() {
         const gradoSheet = columnas[1] || '';
         const nombreSheet = columnas[2] || '';
         const tuvoCaso = columnas[3]?.toUpperCase() === 'TRUE';
-        const estado = columnas[4]?.toLowerCase() === 'vacaciones' ? 'Vacaciones' : 'Activo';
+        const estadoRaw = columnas[4]?.toLowerCase();
+        const estado = estadoRaw === 'vacaciones'
+          ? 'Vacaciones'
+          : estadoRaw === 'ausente'
+            ? 'Ausente'
+            : 'Activo';
         const fechaUltimoCaso = columnas[5] || '';
         
         filasParseadas.push({
@@ -236,7 +241,7 @@ function App() {
 
               {/* Banner Destacado del Siguiente Caso */}
               {proximoPolicia && (
-                <div className="bg-gradient-to-r from-amber-500/20 to-yellow-500/10 border-2 border-amber-400/80 p-4 rounded-xl shadow-lg relative overflow-hidden">
+                <div className="bg-amber-500/10 border-2 border-amber-400/80 p-4 rounded-xl shadow-lg relative overflow-hidden">
                   <div className="absolute top-0 right-0 translate-x-2 -translate-y-2 opacity-10 text-6xl">🎯</div>
                   <p className="text-[11px] sm:text-xs text-amber-300 font-extrabold uppercase tracking-wider flex items-center gap-1">
                     🎯 PRÓXIMO CASO A ATENDER
@@ -283,7 +288,7 @@ function App() {
                       📊 Editar en Google Sheets
                     </a>
                     <p className="text-[10px] text-slate-400 text-center mt-2 italic">
-                      Marca "¿Tuvo Caso?" o cambia el "Estado" en el Sheet, luego haz clic en el botón 🔄 de arriba para actualizar.
+                      Marca "¿Tuvo Caso?", cambia el "Estado" (Activo / Ausente / Vacaciones) en el Sheet y pulsa 🔄 para actualizar.
                     </p>
                   </div>
                 </>

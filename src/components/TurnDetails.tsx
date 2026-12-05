@@ -51,7 +51,7 @@ export default function TurnDetails({ turno, onClose }: TurnDetailsProps) {
             </div>
           </div>
           
-          <div className="bg-gradient-to-r from-blue-900/50 to-blue-800/50 p-4 rounded-xl border border-blue-700">
+          <div className="bg-blue-900/50 p-4 rounded-xl border border-blue-700">
             <p className="text-sm text-blue-200 mb-1">⏱️ Duración del Turno</p>
             <p className="text-xl font-bold text-white">24 horas</p>
           </div>

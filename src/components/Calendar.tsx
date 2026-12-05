@@ -39,7 +39,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
     let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border transition-all ';
     
     if (isCurrentDay) {
-      dayClasses += 'bg-yellow-600 border-yellow-400 ring-2 ring-yellow-300 shadow-lg shadow-yellow-500/50 ';
+      dayClasses += 'bg-pnp-light border-slate-200 ring-2 ring-slate-100 shadow-md ';
     } else if (hasTurno) {
       dayClasses += 'bg-slate-700 border-slate-600 ';
     } else {
