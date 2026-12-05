@@ -20,7 +20,7 @@ export default {
         ausente: '#C026D3',
         vacaciones: '#0F766E',
         turno: '#DC2626',
-        calendario: '#0F766E',
+        calendario: '#E5484D',
         noche: '#1E2A3A',
         person: {
           lozano: '#60a5fa',
