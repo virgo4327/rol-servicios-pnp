@@ -20,6 +20,7 @@ export default {
         ausente: '#C026D3',
         vacaciones: '#0F766E',
         turno: '#DC2626',
+        calendario: '#0F766E',
         person: {
           lozano: '#60a5fa',
           lopez: '#34d399',

@@ -40,9 +40,9 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
     let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border shadow-sm transition-ui hover:shadow-md ';
     
     if (isCurrentDay) {
-      dayClasses += 'bg-pnp-light border-accent ring-2 ring-accent shadow-md ';
+      dayClasses += 'bg-calendario border-calendario text-white shadow-md ';
     } else if (hasTurno) {
-      dayClasses += 'bg-pnp-light border-pnp-border/40 ';
+      dayClasses += 'bg-white border-pnp-border/30 ';
     } else {
       dayClasses += (isWeekend ? 'bg-pnp-border/10 ' : 'bg-pnp-dark ') + 'border-pnp-border/30 text-pnp-border ';
     }
@@ -52,10 +52,10 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
         key={day}
         className={dayClasses}
       >
-        <span className={'text-sm sm:text-base md:text-lg ' + (isCurrentDay ? 'font-bold text-ink' : '')}>{day}</span>
-        {hasTurno && (
+        <span className={'text-sm sm:text-base md:text-lg ' + (isCurrentDay ? 'font-bold text-white' : '')}>{day}</span>
+        {hasTurno && !isCurrentDay && (
           <div
-            className="w-1.5 h-1.5 sm:w-2 sm:h-2 md:w-3 md:h-3 rounded-full mt-0.5 sm:mt-1 shadow-md bg-accent"
+            className="w-1.5 h-1.5 sm:w-2 sm:h-2 md:w-3 md:h-3 rounded-full mt-0.5 sm:mt-1 shadow-md bg-calendario"
           ></div>
         )}
       </div>
@@ -76,6 +76,15 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
       
       <div className="grid grid-cols-7 gap-1 sm:gap-2">
         {days}
+      </div>
+
+      <div className="flex items-center justify-center gap-4 mt-4 text-[10px] sm:text-[11px] text-pnp-border">
+        <span className="flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-calendario"></span> Turno
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="w-2.5 h-2.5 rounded-full bg-calendario"></span> Hoy
+        </span>
       </div>
     </div>
   );
