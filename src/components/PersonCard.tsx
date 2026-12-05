@@ -20,16 +20,16 @@ export default function PersonCard({
 
   return (
     <div 
-      className={`relative p-3 sm:p-4 rounded-xl border transition-all duration-300 ${
+      className={`relative p-3 sm:p-4 rounded-xl border shadow-sm transition-all duration-300 ${
         esSiguiente 
-          ? 'bg-pnp-light border-accent ring-2 ring-accent/50 shadow-[0_0_12px_rgba(255,140,18,0.25)] scale-[1.02]' 
+          ? 'bg-white border-accent ring-2 ring-accent/50 shadow-md scale-[1.02]' 
           : esVacaciones
-            ? 'bg-vacaciones/10 border-vacaciones/40 opacity-60'
+            ? 'bg-pnp-dark/40 border-pnp-border/40 opacity-60'
             : esAusente
               ? 'bg-ausente/10 border-ausente/50'
               : tuvoCaso
-                ? 'bg-pnp-medium/60 border-pnp-border hover:bg-pnp-light/80'
-                : 'bg-pnp-light border-pnp-border hover:bg-pnp-border'
+                ? 'bg-pnp-dark/30 border-pnp-border/40 hover:bg-pnp-dark/50'
+                : 'bg-white border-pnp-border/40 hover:-translate-y-0.5 hover:shadow-md'
       }`}
     >
       {esSiguiente && (

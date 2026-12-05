@@ -37,7 +37,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
     const isCurrentDay = isToday(currentDate);
     const isWeekend = currentDate.getDay() === 0 || currentDate.getDay() === 6;
     
-    let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border transition-all ';
+    let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border shadow-sm transition-all hover:shadow-md ';
     
     if (isCurrentDay) {
       dayClasses += 'bg-pnp-light border-accent ring-2 ring-accent shadow-md ';
@@ -63,7 +63,7 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
   }
   
   return (
-    <div className="bg-pnp-light p-3 sm:p-6 rounded-xl border border-pnp-border/30">
+    <div className="bg-pnp-light p-3 sm:p-6 rounded-xl border border-pnp-border/30 ring-1 ring-black/5 shadow-md">
       <h3 className="text-lg sm:text-xl font-bold text-ink mb-4 text-center">{monthName}</h3>
       
       <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-2">

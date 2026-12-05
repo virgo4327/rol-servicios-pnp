@@ -206,14 +206,14 @@ function App() {
     <div className="min-h-screen bg-pnp-dark p-2 sm:p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6 md:mb-8">
-          <h1 className="text-xl sm:text-3xl md:text-5xl font-bold text-ink mb-2 flex items-center justify-center gap-2 md:gap-3">
+          <h1 className="text-xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-ink mb-2 flex items-center justify-center gap-2 md:gap-3">
             🚔 ROL DE SERVICIO POLICIAL PNP
           </h1>
           <div className="flex items-center justify-center gap-2 sm:gap-4 mt-4">
             <button 
               onClick={handlePrevMonth}
               disabled={currentYear === 2026 && currentMonth === 0}
-              className="bg-pnp-medium hover:bg-pnp-light disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border"
+              className="bg-pnp-light hover:bg-white disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border/50 shadow-sm"
             >
               ← Ant.
             </button>
@@ -223,7 +223,7 @@ function App() {
             <button 
               onClick={handleNextMonth}
               disabled={currentYear === 2026 && currentMonth === 11}
-              className="bg-pnp-medium hover:bg-pnp-light disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border"
+              className="bg-pnp-light hover:bg-white disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border/50 shadow-sm"
             >
               Sig. →
             </button>
@@ -233,7 +233,7 @@ function App() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
           {/* Barra Lateral */}
           <div className="lg:col-span-1">
-            <div className="bg-pnp-medium p-4 sm:p-6 rounded-xl border border-pnp-border lg:sticky lg:top-4 space-y-4 shadow-xl">
+            <div className="bg-pnp-light p-4 sm:p-6 rounded-xl border border-pnp-border/40 ring-1 ring-black/5 lg:sticky lg:top-4 space-y-4 shadow-md">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
                   👮 Personal y Casos
@@ -242,7 +242,7 @@ function App() {
                   onClick={cargarDatosGoogleSheets}
                   disabled={loading}
                   title="Actualizar datos desde Google Sheets"
-                  className="bg-pnp-light hover:bg-pnp-border text-ink p-2 rounded-lg transition-colors border border-pnp-border flex items-center justify-center disabled:opacity-50 cursor-pointer"
+                  className="bg-white hover:bg-pnp-dark text-ink p-2 rounded-lg transition-colors border border-pnp-border/50 shadow-sm flex items-center justify-center disabled:opacity-50 cursor-pointer"
                 >
                   🔄
                 </button>
@@ -250,7 +250,7 @@ function App() {
 
               {/* Banner Destacado del Siguiente Caso */}
               {proximoPolicia && (
-                <div className="bg-accent/10 border-2 border-accent/60 p-4 rounded-xl shadow-lg relative overflow-hidden">
+                <div className="bg-white border-2 border-accent/60 border-l-4 border-l-accent p-4 rounded-xl shadow-md ring-1 ring-accent/10 relative overflow-hidden">
                   <div className="absolute top-0 right-0 translate-x-2 -translate-y-2 opacity-10 text-6xl">🎯</div>
                   <p className="text-[11px] sm:text-xs text-accent font-extrabold uppercase tracking-wider flex items-center gap-1">
                     🎯 PRÓXIMO CASO A ATENDER
