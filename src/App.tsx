@@ -251,7 +251,7 @@ function App() {
               {proximoPolicia && (
                 <div className="bg-white border-2 border-accent/60 border-l-4 border-l-accent p-4 rounded-xl shadow-md ring-1 ring-accent/10 relative overflow-hidden min-h-[96px]">
                   <p className="text-[11px] sm:text-xs text-accent font-extrabold uppercase tracking-wider">
-                    LE CORRESPONDE EL PRÓXIMO CASO
+                    EL PRÓXIMO CASO LE CORRESPONDE
                   </p>
                   <p className="text-base sm:text-lg font-bold text-ink mt-1 truncate">
                     {proximoPolicia.grado} {proximoPolicia.apellidoCompleto}
