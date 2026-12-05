@@ -114,7 +114,7 @@ export const generarTurnos = (): Turno[] => {
     personal.find(p => p.id === 7)!  // Cieza
   ];
 
-  let fechaActual = new Date(fechaInicio);
+  const fechaActual = new Date(fechaInicio);
   let indexTurno = 0;
 
   while (fechaActual <= fechaFin) {

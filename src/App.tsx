@@ -17,6 +17,15 @@ interface PersonalStatus extends Persona {
   esSiguiente: boolean;
 }
 
+interface FilaSheet {
+  orden: number;
+  gradoSheet: string;
+  nombreSheet: string;
+  tuvoCaso: boolean;
+  estado: 'Activo' | 'Vacaciones' | 'Ausente';
+  fechaUltimoCaso: string;
+}
+
 function App() {
   const turnos = generarTurnos();
   
@@ -51,7 +60,7 @@ function App() {
       }
       
       const startIndex = indexCabecera !== -1 ? indexCabecera + 1 : 3;
-      const filasParseadas: any[] = [];
+      const filasParseadas: FilaSheet[] = [];
       
       for (let i = startIndex; i < lineas.length; i++) {
         const linea = lineas[i].trim();
@@ -154,7 +163,7 @@ function App() {
       }));
       
       setPersonalData(listadoCombinado);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
       setError("Error al cargar los datos desde Google Sheets. Se mostrarán los datos locales por defecto.");
       
