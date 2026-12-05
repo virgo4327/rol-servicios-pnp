@@ -39,11 +39,11 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
     let dayClasses = 'aspect-square flex flex-col items-center justify-center rounded-lg border transition-all ';
     
     if (isCurrentDay) {
-      dayClasses += 'bg-pnp-light border-slate-200 ring-2 ring-slate-100 shadow-md ';
+      dayClasses += 'bg-pnp-light border-ink ring-2 ring-ink shadow-md ';
     } else if (hasTurno) {
-      dayClasses += 'bg-slate-700 border-slate-600 ';
+      dayClasses += 'bg-pnp-light border-pnp-border ';
     } else {
-      dayClasses += 'bg-slate-800/50 border-slate-700 text-slate-500 ';
+      dayClasses += 'bg-pnp-dark/50 border-pnp-border text-ink/40 ';
     }
     
     days.push(
@@ -51,10 +51,10 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
         key={day}
         className={dayClasses}
       >
-        <span className={'text-sm sm:text-base md:text-lg ' + (isCurrentDay ? 'font-bold text-white' : '')}>{day}</span>
+        <span className={'text-sm sm:text-base md:text-lg ' + (isCurrentDay ? 'font-bold text-ink' : '')}>{day}</span>
         {hasTurno && (
           <div
-            className="w-1.5 h-1.5 sm:w-2 sm:h-2 md:w-3 md:h-3 rounded-full mt-0.5 sm:mt-1 shadow-md bg-red-500"
+            className="w-1.5 h-1.5 sm:w-2 sm:h-2 md:w-3 md:h-3 rounded-full mt-0.5 sm:mt-1 shadow-md bg-turno"
           ></div>
         )}
       </div>
@@ -62,12 +62,12 @@ export default function Calendar({ year, month, turnos }: CalendarProps) {
   }
   
   return (
-    <div className="bg-slate-800 p-3 sm:p-6 rounded-xl border border-slate-700">
-      <h3 className="text-lg sm:text-xl font-bold text-white mb-4 text-center">{monthName}</h3>
+    <div className="bg-pnp-medium p-3 sm:p-6 rounded-xl border border-pnp-border">
+      <h3 className="text-lg sm:text-xl font-bold text-ink mb-4 text-center">{monthName}</h3>
       
       <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-2">
         {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((day, i) => (
-          <div key={i} className="text-center text-xs sm:text-sm font-semibold text-slate-400">
+          <div key={i} className="text-center text-xs sm:text-sm font-semibold text-ink/60">
             {day}
           </div>
         ))}

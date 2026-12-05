@@ -206,24 +206,24 @@ function App() {
     <div className="min-h-screen bg-pnp-dark p-2 sm:p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6 md:mb-8">
-          <h1 className="text-xl sm:text-3xl md:text-5xl font-bold text-white mb-2 flex items-center justify-center gap-2 md:gap-3">
+          <h1 className="text-xl sm:text-3xl md:text-5xl font-bold text-ink mb-2 flex items-center justify-center gap-2 md:gap-3">
             🚔 ROL DE SERVICIO POLICIAL PNP
           </h1>
           <div className="flex items-center justify-center gap-2 sm:gap-4 mt-4">
             <button 
               onClick={handlePrevMonth}
               disabled={currentYear === 2026 && currentMonth === 0}
-              className="bg-pnp-medium hover:bg-slate-700 disabled:opacity-30 text-white px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border"
+              className="bg-pnp-medium hover:bg-pnp-light disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border"
             >
               ← Ant.
             </button>
-            <p className="text-slate-300 text-base sm:text-xl font-bold min-w-[140px] sm:min-w-[200px]">
+            <p className="text-ink/80 text-base sm:text-xl font-bold min-w-[140px] sm:min-w-[200px]">
               {format(currentDate, 'MMMM yyyy', { locale: es }).toUpperCase()}
             </p>
             <button 
               onClick={handleNextMonth}
               disabled={currentYear === 2026 && currentMonth === 11}
-              className="bg-pnp-medium hover:bg-slate-700 disabled:opacity-30 text-white px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border"
+              className="bg-pnp-medium hover:bg-pnp-light disabled:opacity-30 text-ink px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base rounded-lg transition-all cursor-pointer font-semibold border border-pnp-border"
             >
               Sig. →
             </button>
@@ -235,14 +235,14 @@ function App() {
           <div className="lg:col-span-1">
             <div className="bg-pnp-medium p-4 sm:p-6 rounded-xl border border-pnp-border lg:sticky lg:top-4 space-y-4 shadow-xl">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <h2 className="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
                   👮 Personal y Casos
                 </h2>
                 <button
                   onClick={cargarDatosGoogleSheets}
                   disabled={loading}
                   title="Actualizar datos desde Google Sheets"
-                  className="bg-pnp-light hover:bg-pnp-border text-white p-2 rounded-lg transition-colors border border-pnp-border flex items-center justify-center disabled:opacity-50 cursor-pointer"
+                  className="bg-pnp-light hover:bg-pnp-border text-ink p-2 rounded-lg transition-colors border border-pnp-border flex items-center justify-center disabled:opacity-50 cursor-pointer"
                 >
                   🔄
                 </button>
@@ -250,26 +250,26 @@ function App() {
 
               {/* Banner Destacado del Siguiente Caso */}
               {proximoPolicia && (
-                <div className="bg-amber-500/10 border-2 border-amber-400/80 p-4 rounded-xl shadow-lg relative overflow-hidden">
+                <div className="bg-accent/10 border-2 border-accent/60 p-4 rounded-xl shadow-lg relative overflow-hidden">
                   <div className="absolute top-0 right-0 translate-x-2 -translate-y-2 opacity-10 text-6xl">🎯</div>
-                  <p className="text-[11px] sm:text-xs text-amber-300 font-extrabold uppercase tracking-wider flex items-center gap-1">
+                  <p className="text-[11px] sm:text-xs text-accent font-extrabold uppercase tracking-wider flex items-center gap-1">
                     🎯 PRÓXIMO CASO A ATENDER
                   </p>
-                  <p className="text-base sm:text-lg font-bold text-white mt-1">
+                  <p className="text-base sm:text-lg font-bold text-ink mt-1">
                     {proximoPolicia.grado} {proximoPolicia.apellidoCompleto}
                   </p>
                 </div>
               )}
 
               {loading ? (
-                <div className="text-center py-8 text-slate-400 flex flex-col items-center justify-center gap-2">
-                  <div className="w-8 h-8 border-4 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
+                <div className="text-center py-8 text-ink/70 flex flex-col items-center justify-center gap-2">
+                  <div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
                   <span className="text-sm font-semibold">Cargando desde Google Sheets...</span>
                 </div>
               ) : (
                 <>
                   {error && (
-                    <div className="bg-red-500/10 border border-red-500/20 text-red-300 text-xs p-3 rounded-lg">
+                    <div className="bg-turno/10 border border-turno/20 text-turno text-xs p-3 rounded-lg">
                       ⚠️ {error}
                     </div>
                   )}
@@ -292,11 +292,11 @@ function App() {
                       href={GOOGLE_SHEETS_EDIT_URL}
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer border border-emerald-500 text-sm"
+                      className="w-full bg-accent hover:bg-accent/90 text-pnp-dark font-bold py-2.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer border border-accent text-sm"
                     >
                       📊 Editar en Google Sheets
                     </a>
-                    <p className="text-[10px] text-slate-400 text-center mt-2 italic">
+                    <p className="text-[10px] text-ink/60 text-center mt-2 italic">
                       Marca "¿Tuvo Caso?", cambia el "Estado" (Activo / Ausente / Vacaciones) en el Sheet y pulsa 🔄 para actualizar.
                     </p>
                   </div>

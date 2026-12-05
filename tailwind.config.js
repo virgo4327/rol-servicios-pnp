@@ -8,11 +8,18 @@ export default {
     extend: {
       colors: {
         pnp: {
-          dark: '#0d3b2e',
-          medium: '#1a4d3e',
-          light: '#255949',
-          border: '#2d6654',
+          dark: '#2B1C33',
+          medium: '#3A2745',
+          light: '#4A3357',
+          border: '#5A4168',
         },
+        ink: '#D9D3CC',
+        accent: '#FF8C12',
+        pendiente: '#4C8DFF',
+        'tuvo-caso': '#8C8580',
+        ausente: '#D6409F',
+        vacaciones: '#2FBF9F',
+        turno: '#EF4444',
         person: {
           lozano: '#60a5fa',
           lopez: '#34d399',
@@ -24,4 +31,4 @@ export default {
     },
   },
   plugins: [],
-}
+};
