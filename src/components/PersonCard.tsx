@@ -40,10 +40,6 @@ export default function PersonCard({
       
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <div
-            className="w-3 h-3 sm:w-4 sm:h-4 rounded-full shadow-inner flex-shrink-0"
-            style={{ backgroundColor: persona.color }}
-          ></div>
           <div className="min-w-0">
             <h3 className="font-bold text-sm sm:text-base text-ink truncate">
               {persona.apellido}
