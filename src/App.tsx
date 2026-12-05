@@ -314,6 +314,10 @@ function App() {
             />
           </div>
         </div>
+
+        <footer className="text-center text-[11px] sm:text-xs text-ink/50 mt-8">
+          © {FECHA_ACTUAL.getFullYear()} Rol de Servicio Policial PNP. Todos los derechos reservados.
+        </footer>
       </div>
     </div>
   );
