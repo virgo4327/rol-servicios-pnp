@@ -59,7 +59,7 @@ export default function TurnDetails({ turno, onClose }: TurnDetailsProps) {
         
         <button
           onClick={onClose}
-          className="w-full mt-6 bg-accent hover:bg-accent/90 text-pnp-dark font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl"
+          className="w-full mt-6 bg-accent hover:bg-accent/90 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg hover:shadow-xl"
         >
           Cerrar
         </button>

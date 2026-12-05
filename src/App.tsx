@@ -292,7 +292,7 @@ function App() {
                       href={GOOGLE_SHEETS_EDIT_URL}
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="w-full bg-accent hover:bg-accent/90 text-pnp-dark font-bold py-2.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer border border-accent text-sm"
+                      className="w-full bg-accent hover:bg-accent/90 text-white font-bold py-2.5 px-4 rounded-lg transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer border border-accent text-sm"
                     >
                       📊 Editar en Google Sheets
                     </a>

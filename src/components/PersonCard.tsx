@@ -33,7 +33,7 @@ export default function PersonCard({
       }`}
     >
       {esSiguiente && (
-        <div className="absolute -top-2.5 -right-1 bg-accent text-pnp-dark text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md animate-bounce flex items-center gap-1 z-10">
+        <div className="absolute -top-2.5 -right-1 bg-accent text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-md animate-bounce flex items-center gap-1 z-10">
           <span>🎯</span> SIGUIENTE
         </div>
       )}
